@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, Mamá Luz Mary 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a0a2e 0%, #0f2027 50%, #203a43 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .snowflake {
+            position: fixed;
+            color: white;
+            font-size: 1em;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .hearts-background {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.4;
+            animation: floatHeart 10s infinite;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 1200px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            margin-bottom: 50px;
+            animation: fadeInScale 1.5s ease;
+        }
+
+        .header h1 {
+            font-size: 4em;
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
+            margin-bottom: 15px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.6));
+        }
+
+        .header .subtitle {
+            font-size: 1.5em;
+            color: #ffe4f1;
+            font-style: italic;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            margin-top: 10px;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .tree-container {
+            position: relative;
+            margin: 60px auto;
+            animation: fadeIn 2s ease;
+            perspective: 1000px;
+        }
+
+        .tree {
+            position: relative;
+            display: inline-block;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+        }
+
+        .tree-layer {
+            width: 0;
+            height: 0;
+            margin: -25px auto;
+            position: relative;
+            animation: gentleSway 4s ease-in-out infinite;
+        }
+
+        .tree-layer:nth-child(1) {
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 100px solid #1a5f2a;
+            z-index: 5;
+        }
+
+        .tree-layer:nth-child(2) {
+            border-left: 85px solid transparent;
+            border-right: 85px solid transparent;
+            border-bottom: 130px solid #2d7a3e;
+            animation-delay: 0.2s;
+            z-index: 4;
+        }
+
+        .tree-layer:nth-child(3) {
+            border-left: 110px solid transparent;
+            border-right: 110px solid transparent;
+            border-bottom: 160px solid #1a5f2a;
+            animation-delay: 0.4s;
+            z-index: 3;
+        }
+
+        .tree-layer:nth-child(4) {
+            border-left: 135px solid transparent;
+            border-right: 135px solid transparent;
+            border-bottom: 190px solid #2d7a3e;
+            animation-delay: 0.6s;
+            z-index: 2;
+        }
+
+        .tree-layer:nth-child(5) {
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 220px solid #1a5f2a;
+            animation-delay: 0.8s;
+            z-index: 1;
+        }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(1deg); }
+            75% { transform: rotate(-1deg); }
+        }
+
+        .trunk {
+            width: 60px;
+            height: 90px;
+            background: linear-gradient(to bottom, #6b4423, #4a2f1a);
+            margin: 0 auto;
+            border-radius: 5px 5px 10px 10px;
+            box-shadow: inset -5px 0 10px rgba(0,0,0,0.4), 0 8px 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .trunk::before {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 70%;
+            background: rgba(139, 90, 43, 0.6);
+            left: 15px;
+            top: 10%;
+            border-radius: 2px;
+        }
+
+        .trunk::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 50%;
+            background: rgba(139, 90, 43, 0.6);
+            right: 12px;
+            top: 20%;
+            border-radius: 2px;
+        }
+
+        .star {
+            position: absolute;
+            top: -70px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 5em;
+            animation: starRotate 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px gold) drop-shadow(0 0 50px rgba(255, 215, 0, 0.8));
+        }
+
+        @keyframes starRotate {
+            0%, 100% { 
+                transform: translateX(-50%) rotate(0deg) scale(1);
+            }
+            25% { 
+                transform: translateX(-50%) rotate(90deg) scale(1.15);
+            }
+            50% { 
+                transform: translateX(-50%) rotate(180deg) scale(1);
+            }
+            75% { 
+                transform: translateX(-50%) rotate(270deg) scale(1.15);
+            }
+        }
+
+        .lights {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .light {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            animation: lightBlink 1.5s infinite;
+        }
+
+        @keyframes lightBlink {
+            0%, 100% { 
+                opacity: 1;
+                transform: scale(1);
+                filter: brightness(1);
+            }
+            50% { 
+                opacity: 0.3;
+                transform: scale(0.8);
+                filter: brightness(1.5);
+            }
+        }
+
+        .ornament {
+            position: absolute;
+            border-radius: 50%;
+            animation: ornamentSwing 3s ease-in-out infinite;
+        }
+
+        @keyframes ornamentSwing {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .tinsel {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, silver, transparent);
+            opacity: 0.6;
+            animation: tinselShimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes tinselShimmer {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .gifts-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+            animation: fadeInUp 2.5s ease;
+        }
+
+        .gift {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+        }
+
+        .gift:hover {
+            transform: translateY(-15px) rotate(5deg) scale(1.1);
+            box-shadow: 0 20px 40px rgba(255, 20, 147, 0.6);
+        }
+
+        .gift::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 40%;
+            width: 20%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+        }
+
+        .gift::after {
+            content: '';
+            position: absolute;
+            top: 40%;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+        }
+
+        .bow {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 35px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            animation: bowBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bowBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .bow::before,
+        .bow::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: #ffd700;
+            border-radius: 50%;
+            top: 5px;
+        }
+
+        .bow::before {
+            left: -18px;
+        }
+
+        .bow::after {
+            right: -18px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #fff 0%, #fff5f8 100%);
+            padding: 50px;
+            border-radius: 25px;
+            max-width: 550px;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(255, 20, 147, 0.5);
+            animation: modalAppear 0.6s ease;
+            position: relative;
+            border: 3px solid rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes modalAppear {
+            from {
+                transform: scale(0.7) rotate(-5deg);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h2 {
+            color: #ff1493;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+            text-shadow: 0 2px 8px rgba(255, 20, 147, 0.3);
+        }
+
+        .modal-content p {
+            color: #333;
+            line-height: 2;
+            font-size: 1.2em;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 35px;
+            cursor: pointer;
+            color: #999;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #ff1493;
+            transform: rotate(90deg);
+        }
+
+        .message-box {
+            margin-top: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 3px solid rgba(255, 182, 193, 0.3);
+            animation: fadeInUp 3s ease;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .message-box p {
+            color: #ffe4f1;
+            font-size: 1.3em;
+            line-height: 2;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            .tree-layer:nth-child(1) {
+                border-left: 40px solid transparent;
+                border-right: 40px solid transparent;
+                border-bottom: 70px solid #1a5f2a;
+            }
+            .tree-layer:nth-child(2) {
+                border-left: 60px solid transparent;
+                border-right: 60px solid transparent;
+                border-bottom: 90px solid #2d7a3e;
+            }
+            .tree-layer:nth-child(3) {
+                border-left: 80px solid transparent;
+                border-right: 80px solid transparent;
+                border-bottom: 110px solid #1a5f2a;
+            }
+            .tree-layer:nth-child(4) {
+                border-left: 100px solid transparent;
+                border-right: 100px solid transparent;
+                border-bottom: 130px solid #2d7a3e;
+            }
+            .tree-layer:nth-child(5) {
+                border-left: 120px solid transparent;
+                border-right: 120px solid transparent;
+                border-bottom: 150px solid #1a5f2a;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-background" id="hearts"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>💝 Para Ti, Mamá 💝</h1>
+            <div class="subtitle">Luz Mary, la luz de mi vida</div>
+            <div class="subtitle" style="font-size: 1.2em; margin-top: 10px;">¡Feliz Navidad!</div>
+        </div>
+
+        <div class="tree-container">
+            <div class="tree">
+                <div class="star">⭐</div>
+                <div class="lights" id="lights"></div>
+                <div class="tree-layer"></div>
+                <div class="tree-layer"></div>
+                <div class="tree-layer"></div>
+                <div class="tree-layer"></div>
+                <div class="tree-layer"></div>
+                <div class="trunk"></div>
+            </div>
+        </div>
+
+        <div class="gifts-container">
+            <div class="gift" data-message="1">
+                <div class="bow"></div>
+            </div>
+            <div class="gift" data-message="2">
+                <div class="bow"></div>
+            </div>
+            <div class="gift" data-message="3">
+                <div class="bow"></div>
+            </div>
+            <div class="gift" data-message="4">
+                <div class="bow"></div>
+            </div>
+            <div class="gift" data-message="5">
+                <div class="bow"></div>
+            </div>
+        </div>
+
+        <div class="message-box">
+            <p>
+                Mamá, no existen palabras suficientes para expresar todo lo que significas para mí. 
+                Eres mi mayor bendición, mi refugio, mi inspiración y mi amor más puro. 
+                En esta Navidad quiero que sepas que eres el mejor regalo que la vida me ha dado. 
+                Tu amor incondicional, tu sacrificio y tu dedicación han hecho de mí quien soy hoy. 
+                Gracias por cada sonrisa, cada abrazo, cada consejo y cada momento a mi lado. 
+                Te amo más que a mi propia vida, mamá hermosa. 
+                Que esta Navidad y el año nuevo te llenen de toda la felicidad que tú me das cada día. 
+                ¡Eres mi todo! 💝✨🎄
+            </p>
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">💝</h2>
+            <p id="modal-text"></p>
+        </div>
+    </div>
+
+    <script>
+        const messages = {
+            1: {
+                title: "Mi Superheroína",
+                text: "Mamá, eres mi superheroína sin capa. Tu fuerza, tu valentía y tu amor inquebrantable me han protegido y guiado siempre. Gracias por ser la guerrera más hermosa que conozco. Todo lo que soy, te lo debo a ti."
+            },
+            2: {
+                title: "Tu Amor Infinito",
+                text: "El amor de madre es el más puro que existe, y el tuyo es infinito. Cada sacrificio que has hecho, cada noche sin dormir, cada preocupación... todo ha sido por amor. Ese amor me ha dado alas para volar y raíces para nunca olvidar de dónde vengo."
+            },
+            3: {
+                title: "Mi Mejor Amiga",
+                text: "No solo eres mi mamá, eres mi mejor amiga, mi confidente, mi consejera. Contigo puedo ser yo mismo/a sin miedo. Tu comprensión y tu ternura hacen que cada problema se sienta más pequeño. Gracias por escucharme siempre con el corazón."
+            },
+            4: {
+                title: "Mi Inspiración",
+                text: "Mamá, eres mi mayor inspiración y ejemplo a seguir. Tu sabiduría, tu paciencia y tu forma de enfrentar la vida con esperanza me enseñan cada día a ser mejor persona. Admiro tu fortaleza, tu nobleza y esa capacidad única que tienes de convertir lo ordinario en extraordinario. Gracias por mostrarme con tu ejemplo que el amor verdadero todo lo puede."
+            },
+            5: {
+                title: "Por Siempre Juntos",
+                text: "Mamá, quiero que sepas que siempre estaré para ti, así como tú siempre has estado para mí. Eres mi mayor tesoro y mi prioridad. Te prometo cuidarte, hacerte feliz y estar a tu lado en cada momento. Te amo con todo mi ser, hoy y siempre. 💝"
+            }
+        };
+
+        // Crear copos de nieve
+        for (let i = 0; i < 60; i++) {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.textContent = '❄';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            snowflake.style.animationDelay = Math.random() * 5 + 's';
+            snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            document.body.appendChild(snowflake);
+        }
+
+        // Crear corazones flotantes
+        const heartsContainer = document.getElementById('hearts');
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            heart.style.animationDelay = Math.random() * 10 + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            heartsContainer.appendChild(heart);
+        }
+
+        // Crear luces en el árbol
+        const lights = document.getElementById('lights');
+        const lightColors = ['#ff0000', '#ff69b4', '#ffd700', '#00ff00', '#0000ff', '#ff00ff', '#00ffff', '#ffffff'];
+        const lightPositions = [
+            {left: '45%', top: '15%'}, {left: '55%', top: '18%'}, {left: '35%', top: '25%'},
+            {left: '65%', top: '28%'}, {left: '25%', top: '35%'}, {left: '75%', top: '38%'},
+            {left: '40%', top: '42%'}, {left: '60%', top: '45%'}, {left: '30%', top: '52%'},
+            {left: '70%', top: '55%'}, {left: '45%', top: '58%'}, {left: '55%', top: '62%'},
+            {left: '20%', top: '65%'}, {left: '80%', top: '68%'}, {left: '35%', top: '72%'},
+            {left: '65%', top: '75%'}, {left: '25%', top: '78%'}, {left: '75%', top: '82%'},
+            {left: '45%', top: '85%'}, {left: '55%', top: '88%'}, {left: '40%', top: '92%'},
+            {left: '60%', top: '95%'}, {left: '50%', top: '98%'}
+        ];
+
+        lightPositions.forEach((pos, i) => {
+            const light = document.createElement('div');
+            light.className = 'light';
+            light.style.left = pos.left;
+            light.style.top = pos.top;
+            light.style.background = lightColors[i % lightColors.length];
+            light.style.animationDelay = (i * 0.15) + 's';
+            light.style.boxShadow = `0 0 20px ${lightColors[i % lightColors.length]}`;
+            lights.appendChild(light);
+        });
+
+        // Crear adornos
+        const ornamentColors = ['#ff1493', '#ffd700', '#ff69b4', '#c0c0c0'];
+        const ornamentPositions = [
+            {left: '30%', top: '30%', size: '20px'},
+            {left: '70%', top: '35%', size: '18px'},
+            {left: '40%', top: '55%', size: '22px'},
+            {left: '60%', top: '60%', size: '20px'},
+            {left: '25%', top: '70%', size: '18px'},
+            {left: '75%', top: '75%', size: '20px'},
+            {left: '50%', top: '80%', size: '24px'}
+        ];
+
+        ornamentPositions.forEach((pos, i) => {
+            const ornament = document.createElement('div');
+            ornament.className = 'ornament';
+            ornament.style.left = pos.left;
+            ornament.style.top = pos.top;
+            ornament.style.width = pos.size;
+            ornament.style.height = pos.size;
+            ornament.style.background = ornamentColors[i % ornamentColors.length];
+            ornament.style.boxShadow = `inset -3px -3px 8px rgba(0,0,0,0.3), 0 0 10px ${ornamentColors[i % ornamentColors.length]}`;
+            ornament.style.animationDelay = (i * 0.3) + 's';
+            lights.appendChild(ornament);
+        });
+
+        // Crear oropel (tinsel)
+        for (let i = 0; i < 8; i++) {
+            const tinsel = document.createElement('div');
+            tinsel.className = 'tinsel';
+            tinsel.style.width = (Math.random() * 100 + 80) + 'px';
+            tinsel.style.left = (Math.random() * 60 + 20) + '%';
+            tinsel.style.top = (Math.random() * 80 + 10) + '%';
+            tinsel.style.transform = `rotate(${Math.random() * 60 - 30}deg)`;
+            tinsel.style.animationDelay = (i * 0.2) + 's';
+            lights.appendChild(tinsel);
+        }
+
+        // Manejar clicks en los regalos
+        document.querySelectorAll('.gift').forEach(gift => {
+            gift.addEventListener('click', function() {
+                const messageId = this.dataset.message;
+                const message = messages[messageId];
+                document.getElementById('modal-title').textContent = message.title + ' 💝';
+                document.getElementById('modal-text').textContent = message.text;
+                document.getElementById('modal').classList.add('active');
+            });
+        });
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
